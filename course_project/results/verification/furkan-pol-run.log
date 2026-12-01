@@ -1,0 +1,117 @@
+/Users/furkanhelvaci/Desktop/Machine Learning - CS436/Term Project/tabular-benchmark/.venv/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Loaded pol: 10082 rows, 26 original features
+Adding uninformative features
+Gaussienizing
+Training pol-3-0-mlp (26 features)
+Training
+categorical_indicator None
+Numerical features: 26
+Categories None
+Using checkpoint
+Train score checkpoint: 0.9695337962306929
+Validation 91.2900% | Test 93.1067% | Fit 2.34s
+Gaussienizing
+Training pol-3-0-screened_mlp (17 features)
+Training
+categorical_indicator None
+Numerical features: 17
+Categories None
+Using checkpoint
+Train score checkpoint: 0.9770440697180105
+Validation 93.2745% | Test 93.8621% | Fit 2.84s
+Adding uninformative features
+Gaussienizing
+Training pol-3-100-mlp (52 features)
+Training
+categorical_indicator None
+Numerical features: 52
+Categories None
+Using checkpoint
+Train score checkpoint: 0.9438855037551367
+Validation 87.3208% | Test 87.7715% | Fit 1.76s
+Gaussienizing
+Training pol-3-100-screened_mlp (17 features)
+Training
+categorical_indicator None
+Numerical features: 17
+Categories None
+Using checkpoint
+Train score checkpoint: 0.9752019271645175
+Validation 92.7233% | Test 94.0510% | Fit 2.86s
+Adding uninformative features
+Gaussienizing
+Training pol-4-0-mlp (26 features)
+Training
+categorical_indicator None
+Numerical features: 26
+Categories None
+Using checkpoint
+Train score checkpoint: 0.9671248405838175
+Validation 92.1720% | Test 92.3985% | Fit 2.60s
+Gaussienizing
+Training pol-4-0-screened_mlp (17 features)
+Training
+categorical_indicator None
+Numerical features: 17
+Categories None
+Using checkpoint
+Train score checkpoint: 0.9719427518775684
+Validation 94.1566% | Test 93.7205% | Fit 2.48s
+Adding uninformative features
+Gaussienizing
+Training pol-4-100-mlp (52 features)
+Training
+categorical_indicator None
+Numerical features: 52
+Categories None
+Using checkpoint
+Train score checkpoint: 0.9087430919654244
+Validation 87.1003% | Test 83.7583% | Fit 1.58s
+Gaussienizing
+Training pol-4-100-screened_mlp (16 features)
+Training
+categorical_indicator None
+Numerical features: 16
+Categories None
+Using checkpoint
+Train score checkpoint: 0.9703840158707666
+Validation 94.0463% | Test 93.0123% | Fit 2.82s
+Adding uninformative features
+Gaussienizing
+Training pol-5-0-mlp (26 features)
+Training
+categorical_indicator None
+Numerical features: 26
+Categories None
+Using checkpoint
+Train score checkpoint: 0.9669831373104719
+Validation 92.2822% | Test 93.0123% | Fit 3.15s
+Gaussienizing
+Training pol-5-0-screened_mlp (17 features)
+Training
+categorical_indicator None
+Numerical features: 17
+Categories None
+Using checkpoint
+Train score checkpoint: 0.9771857729913561
+Validation 94.4873% | Test 94.9008% | Fit 4.29s
+Adding uninformative features
+Gaussienizing
+Training pol-5-100-mlp (52 features)
+Training
+categorical_indicator None
+Numerical features: 52
+Categories None
+Using checkpoint
+Train score checkpoint: 0.918804024372963
+Validation 86.7696% | Test 86.9688% | Fit 1.68s
+Gaussienizing
+Training pol-5-100-screened_mlp (16 features)
+Training
+categorical_indicator None
+Numerical features: 16
+Categories None
+Using checkpoint
+Train score checkpoint: 0.9662746209437438
+Validation 92.6130% | Test 92.6818% | Fit 2.68s
