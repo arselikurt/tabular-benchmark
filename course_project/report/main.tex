@@ -1,0 +1,191 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{graphicx,amsmath,booktabs,float}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\teamrepo}{\url{https://github.com/arselikurt/tabular-benchmark}}
+\title{Why Do Tree-Based Models Still Outperform Deep Learning on Typical Tabular Data?\\\large A Reproduction and a Study of Input Screening}
+\author{\IEEEauthorblockN{Arseli Kurt and Furkan Helvaci}\IEEEauthorblockA{CS436/536 Final Project}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We reproduce default Random Forest and multilayer perceptron (MLP) scores on three numerical classification datasets. All six clean test means are within 0.34 percentage points of the published scores. At full independent noise, the forest loses 0.82 points and the MLP loses 2.77. Learned input gates increase the loss to 3.11 points. A training-only permutation screen instead gains 3.39 points at full noise and 0.44 points on clean data. A matched forest comparison shows that screening closes 74\% of the mean accuracy gap, leaving 1.17 points. Correlated-noise pilots gain 1.57 points on MagicTelescope and 0.41 on Bank Marketing. Furkan's independent pol rerun gains 7.08 points versus the original 6.77, with matching test fingerprints and different individual accuracies. The gains depend on the dataset and noise setup.
+\end{abstract}
+\begin{IEEEkeywords}
+tabular learning, random forests, multilayer perceptrons, reproduction, feature noise
+\end{IEEEkeywords}
+
+\section{Introduction}
+Predictive models for tables must learn from columns with distinct meanings and distributions. A split on one measured quantity can be predictive even when several neighboring columns carry little information. A model can also face relatively few labeled rows, so using irrelevant dimensions may consume capacity that would otherwise help it learn stable patterns. Choosing a good baseline therefore matters for both interpretation and experimental cost.
+
+Grinsztajn, Oyallon, and Varoquaux \cite{paper} asked whether tree ensembles retained an advantage over modern neural networks on common tabular tasks and which data properties could explain it. We address one part of that question. We first check whether two original benchmark models produce similar scores in a small local reproduction. We compare a learned input gate with screening before training. We also compare the screened MLP with a forest on matched splits, test correlated inputs on two datasets, and independently rerun pol on a second Mac.
+
+\newpage
+\section{Background and Literature Gap}
+A random forest trains many trees on resampled observations and averages their predictions \cite{breiman}. Its individual splits consider features along their original axes. An MLP instead learns linear combinations of input features and applies nonlinear transformations across layers. The MLP and residual networks studied by Gorishniy et al. provided useful neural baselines for tabular learning \cite{rtdl}.
+
+When the benchmark paper was written, evaluations of tabular neural models used varying datasets and unequal tuning protocols. This made it hard to determine whether a performance gain generalized beyond a particular collection of tasks. The authors addressed this by selecting 45 datasets, organizing tasks by feature type and prediction target, and comparing methods under explicit random-search budgets. Their benchmark included tree ensembles, MLPs, ResNets, FT-Transformer, and SAINT. The medium setting capped training data at 10,000 rows. The authors ran trees on CPUs and neural models on NVIDIA GPUs. They used accuracy for classification and $R^2$ for regression and normalized results for aggregation \cite{paper}.
+
+Tree ensembles led the medium-size comparisons overall, including when categorical variables were excluded. In separate experiments, the authors perturbed the data to study sensitivity to irrelevant features, feature rotations, and the smoothness of target relationships. Their noise experiment showed a vulnerability in MLP-like models. Our extension studies that property with the original plain MLP. It does not reproduce the rotation or target-smoothing experiments.
+
+\section{Methodology}
+We separated reproduction from intervention. The reproduction compares clean-data runs to the authors' released \texttt{default} records. The first intervention compares Random Forest and two MLPs on seeds 0, 1, and 2. The second evaluates the original and screened MLP on seeds 3, 4, and 5. Within each experiment, models share train, validation, and test rows and paired noise draws. The independent rerun retains its own scores and machine metadata. The metric is raw classification accuracy. We use percentage points for score differences and summarize the nine dataset-split pairs with equal weight.
+
+\clearpage
+\section{Experimental Setup}
+We selected three numerical binary classification datasets from OpenML suite 337 \cite{openml}. They cover 10 to 26 input features and fit a CPU study. We used the authors' transformed versions and verified each downloaded file by checksum. Table~\ref{tab:data} gives the identifiers and split sizes. Dataset rows are split with the upstream benchmark code. It assigns 70\% to training, subject to a 10,000-row cap, and allocates 30\% of the remaining rows to validation and 70\% to test. The initial experiment used split seeds 0, 1, and 2 and matched the upstream generator's initial random draw before splitting.
+
+\begin{table}[H]
+\caption{OpenML tasks and split sizes}
+\label{tab:data}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Dataset & Task & Inputs & Train & Val. & Test\\\midrule
+MagicTelescope & 361065 & 10 & 9363 & 1203 & 2810\\
+pol & 361062 & 26 & 7057 & 907 & 2118\\
+house\_16H & 361063 & 16 & 9441 & 1214 & 2833\\\bottomrule
+\end{tabular}
+\end{table}
+
+Arseli's main experiments, pilots, and matched forest comparison used an Apple M5 Mac with 24 GB memory, macOS 26.5.1, and one Python 3.9.6 environment. Each fit used one CPU thread, scikit-learn 1.1.2, PyTorch 1.10.1, and skorch 0.10.0. We pinned the environment in the repository. We set the forest seed and seeded PyTorch and NumPy per fit. Timing was recorded for diagnosis. Dataset jobs overlapped, so their timings are unsuitable for a speed comparison.
+
+The Random Forest used 100 trees and the upstream default classification settings. All MLPs used four hidden layers of width 256, zero dropout, AdamW, a learning rate of 0.001, and batches of 512. The upstream scheduler and validation-loss early stopping controlled optimization. The maximum was 300 epochs. We reloaded the best checkpoint from the MLP's internal validation partition before scoring the external validation and test sets. The numerical quantile transform used parameters fit on training rows, then applied them to validation and test rows.
+
+\newpage
+\section{Our Contributions}
+\subsection{Learned Input Gates}
+The first extension multiplies feature $j$ by $g_j=2\sigma(a_j)$ before the first layer. We initialize each trainable logit $a_j$ at zero and add $0.01\sum_j g_j/d$ to the training cross-entropy, where $d$ is the number of inputs. The checkpoint rule uses unpenalized validation loss. H1 predicts a larger full-noise drop for the original MLP than for Random Forest. H2 predicts a smaller drop for the gated MLP than for the original. The first grid contains 81 fits.
+
+\subsection{Permutation-Based Input Screening}
+After the gate experiment, we defined a second method. We bin each column into at most 16 quantile bins and estimate its mutual information with the target. In 64 label shuffles we record the highest score across columns. For each observed feature score $I_j$ we compute
+\begin{equation}
+p_j = \frac{1 + \left|\{b : M_b\geq I_j\}\right|}{65},
+\end{equation}
+where $M_b$ is the maximum on shuffle $b$. We retain columns with $p_j\leq0.05$. If none pass, we retain all columns. Bins, scores, and permutations use only the MLP optimization partition. The selector receives no validation labels, test labels, or identifiers for injected columns. We apply its mask before the MLP's existing quantile transform.
+
+We fixed the settings and H3 before evaluating seeds 3--5. H3 requires a mean test gain of at least one point at full noise and a mean clean loss of at most one point. The follow-up contains 54 fits. The later matched forest study contains 81 fits on those conditions, including 54 repeated MLP fits and 27 forest fits. The repeated MLP scores match the earlier CSV. The first two stages use the upstream noise transform, which samples Gaussian columns using means and scales from training features. Noise levels are 0\%, 50\%, and 100\% of the original column count.
+
+\section{Reproduction Results}
+Table~\ref{tab:repro} compares published clean-data means from the authors' released results \cite{release} with our means across the three seeds. We selected records labeled \texttt{default} for the medium numerical classification setting. The absolute differences range from 0.00 to 0.33 points. The result is consistent with the authors' values for these models and datasets. Device and package differences, stochastic training, and the limited subset constrain the comparison.
+
+\clearpage
+\begin{table}[H]
+\caption{Default clean test accuracy, in percent}
+\label{tab:repro}
+\centering\footnotesize
+\begin{tabular}{@{}llrrr@{}}\toprule
+Dataset & Model & Published & Local & $\Delta$ pp\\\midrule
+MagicTelescope & RF & 85.14 & 85.47 & +0.33\\
+               & MLP & 85.20 & 85.20 & +0.00\\
+pol            & RF & 98.03 & 98.02 & -0.02\\
+               & MLP & 91.53 & 91.30 & -0.24\\
+house\_16H     & RF & 87.82 & 87.98 & +0.15\\
+               & MLP & 87.65 & 87.35 & -0.29\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Noise and Screening Results}
+At full noise the original MLP lost 2.77 points and Random Forest lost 0.82. The MLP lost more in eight of nine pairs, supporting H1 on these tasks. The gated MLP lost 3.11 points and improved on the original MLP's loss in four of nine pairs. It ended at essentially the same full-noise accuracy as the original MLP. H2 was unsupported.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\columnwidth]{screening-forest.pdf}
+\caption{Mean accuracy over nine dataset-split pairs. All three models share test rows and noise. The MLP scores match the original H3 follow-up.}
+\label{fig:screening}
+\end{figure}
+
+\newpage
+\begin{table}[H]
+\caption{Follow-up mean test accuracy, in percent}
+\label{tab:screening}
+\centering\footnotesize
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Added columns & MLP & Screened & Forest & Gain (pp)\\\midrule
+0\% & 88.62 & 89.06 & 90.66 & +0.44\\
+50\% & 87.20 & 88.76 & 90.21 & +1.56\\
+100\% & 85.42 & 88.80 & 89.98 & +3.39\\\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:screening} and Fig.~\ref{fig:screening} show the original versus screened comparison on the same nine splits. Screening gained 3.39 points at full noise and 0.44 points on clean inputs, satisfying both parts of H3. All nine full-noise pairs improved. The mean full-noise gains were 2.03 points on MagicTelescope, 6.77 on pol, and 1.36 on house\_16H. The selector removed 155 of 156 injected columns at full noise, counted across the nine fits. It also removed 29 original columns across those fits.
+
+\subsection{Matched Random Forest Comparison}
+At full noise, the forest leads the original MLP by 4.56 points and the screened MLP by 1.17 points. Screening closes 74\% of the gap, calculated from unrounded means. The screened MLP beats the forest in five of nine pairs. Table~\ref{tab:forest} shows why the higher forest mean and the split win count can coexist. The largest residual gap is on pol.
+
+\begin{table}[H]
+\caption{Matched full-noise accuracy, in percent}
+\label{tab:forest}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Dataset & MLP & Screened & Forest & RF lead (pp)\\\midrule
+MagicTelescope & 83.25 & 85.28 & 85.33 & +0.05\\
+pol & 86.48 & 93.25 & 97.28 & +4.03\\
+house\_16H & 86.52 & 87.88 & 87.33 & -0.55\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+H1 supports the paper's observation about irrelevant inputs. H2 was unsupported. At full noise, gates averaged 1.000 on original inputs and 0.975 on noise, suggesting weak suppression. A gate can trade scale with first-layer weights, which limits interpretation of its value.
+
+H3 meets both predefined criteria in the main three-dataset experiment. Screening removes columns with weak marginal evidence and recovers much of the accuracy lost when inputs double. The remaining forest gap and the pilots limit how broadly we can apply this finding.
+
+\clearpage
+\section{Correlated-Noise Pilots}
+Two 12-fit pilots retained the selector and criteria. A shared Gaussian factor and independent draws give injected columns expected pairwise correlation 0.8, calibrated with training statistics. Bank Marketing (task 361066) adds a fourth dataset with seven inputs and 10,578 rows on seeds 0--2. MagicTelescope uses seeds 3--5 and the original test rows. Both pilots include clean and full-noise conditions.
+
+\begin{table}[H]
+\caption{Full-noise test accuracy on pilot datasets, in percent}
+\label{tab:pilot}
+\centering\footnotesize
+\begin{tabular}{@{}llrrr@{}}\toprule
+Dataset & Noise & Original & Screened & Gain (pp)\\\midrule
+MagicTelescope & Independent & 83.25 & 85.28 & +2.03\\
+MagicTelescope & Correlated & 83.71 & 85.28 & +1.57\\
+Bank Marketing & Correlated & 78.44 & 78.85 & +0.41\\\bottomrule
+\end{tabular}
+\end{table}
+
+Both models have identical clean means in each pilot, 85.42\% on MagicTelescope and 78.97\% on Bank Marketing. Screening removed all 30 injected columns across the three MagicTelescope fits and 20 of 21 across the Bank Marketing fits. MagicTelescope met the one-point gain criterion. Bank Marketing fell short, and its unscreened MLP lost only 0.53 points under noise. Table~\ref{tab:pilot} gives gains from the unrounded means.
+
+\section{Independent Verification on pol}
+Furkan reran both MLPs on seeds 3--5 at 0\% and 100\% independent noise using an Apple M3 with 16 GiB RAM and macOS 27.0.1. Python 3.9.6 and all 95 package pins match, while the interpreter builds differ. Each model pair uses the same machine, environment, noise, and test rows within this rerun.
+
+\begin{table}[H]
+\caption{Independent pol verification, accuracy in percent}
+\label{tab:verification}
+\centering\footnotesize
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Noise & MLP & Screened & Gain (pp) & Reference gain\\\midrule
+0\% & 92.84 & 94.16 & +1.32 & +1.32\\
+100\% & 86.17 & 93.25 & +7.08 & +6.77\\\bottomrule
+\end{tabular}
+\end{table}
+
+All 12 conditions and test fingerprints match the references. All three full-noise pairs improve, and screening removes 78 of 78 injected columns. Each individual accuracy differs from its reference, with a maximum difference of 1.65 points. The evidence supports the pol component of H3. It does not identify the cause of the optimization differences.
+
+\subsection{Limits of the Comparison}
+The study covers four numerical binary tasks with overlapping repeated splits. Results are descriptive. The MagicTelescope noise generators differ in random construction, so correlation alone cannot explain their score difference. Marginal screening can drop inputs useful only through interactions. Synthetic Gaussian noise limits conclusions about real irrelevant inputs. Independent house\_16H verification remains pending.
+
+\newpage
+\section{Conclusion}
+H1 is supported on the tested subset, H2 is unsupported, and H3 meets both criteria in the main study. Screening gains 3.39 points at full independent noise and closes 74\% of the forest gap. Gains vary across the correlated pilots. Furkan's independent pol run preserves the direction and practical size of the screening gain.
+
+\section{Reproducibility and Source Code}
+The base code is upstream revision \texttt{9d54cf5}. Our runner reuses its splits, transforms, training, and scoring. CSVs preserve per-fit scores, fingerprints, epochs, and retained columns. Analysis scripts check grid coverage and pairing. The repository contains the main results, both pilots, matched forest scores, and Furkan's independent CSV, log, environment, and comparisons. A checksum-verified public data helper supports setup on a fresh Mac.
+
+\noindent\textbf{Original source}\par\noindent\url{https://github.com/LeoGrin/tabular-benchmark}.
+
+\smallskip
+\noindent\textbf{Team source}\par\noindent\teamrepo
+
+\medskip
+\noindent Arseli implemented and analyzed the local experiments and integrated the final artifacts. Furkan independently verified pol and documented cross-machine differences through his own commit and PR \#2. Both GitHub accounts and completed contributions appear in the README.
+
+\begin{thebibliography}{00}
+\bibitem{paper} L. Grinsztajn, E. Oyallon, and G. Varoquaux, ``Why do tree-based models still outperform deep learning on typical tabular data?,'' in \emph{Advances in Neural Information Processing Systems}, vol. 35, pp. 507--520, 2022.
+\bibitem{breiman} L. Breiman, ``Random forests,'' \emph{Machine Learning}, vol. 45, no. 1, pp. 5--32, 2001.
+\bibitem{rtdl} Y. Gorishniy, I. Rubachev, V. Khrulkov, and A. Babenko, ``Revisiting deep learning models for tabular data,'' in \emph{Advances in Neural Information Processing Systems}, vol. 34, pp. 18932--18943, 2021.
+\bibitem{openml} OpenML, ``Tabular benchmark numerical classification,'' suite 337. [Online]. Available: \url{https://www.openml.org/s/337}.
+\bibitem{release} L. Grinsztajn, E. Oyallon, and G. Varoquaux, ``Tabular benchmark raw results,'' authors' result file. [Online]. Available: \url{https://figshare.com/ndownloader/files/40081681}.
+\end{thebibliography}
+\end{document}

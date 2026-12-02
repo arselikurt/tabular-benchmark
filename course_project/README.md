@@ -10,6 +10,8 @@ Run from the repository root. The lockfile was verified on Apple silicon with Py
 python3.9 -m venv .venv
 .venv/bin/python -m pip install -r course_project/requirements-macos-arm64.txt
 .venv/bin/python -m pip check
+.venv/bin/python course_project/prepare_verification_data.py \
+  --datasets MagicTelescope pol house_16H bank-marketing
 ```
 
 Run a short demo on the first dataset and split. The command downloads and caches the public ARFF on first use. Subsequent runs use the cache. Choose a fresh output path for each run.
@@ -58,6 +60,31 @@ We add 0%, 50%, or 100% as many Gaussian features as original columns. The upstr
 ```
 
 The [54-run CSV](results/screening/runs.csv) records the test fingerprint and retained features. The [paired table](results/screening/paired_accuracy.csv) compares the original and screened MLP on identical test rows. The [summary](results/screening/summary.json) shows a 3.39-point mean gain at full noise and a 0.44-point gain on clean inputs. Screening removed 155 of 156 injected columns across the nine full-noise fits. These results cover the tested Gaussian noise and numerical tasks.
+
+## Matched forest comparison and independent verification
+
+The [matched 81-fit forest study](results/screening_forest/runs.csv) adds Random Forest on the H3 splits and repeats the 54 MLP fits. The repeated MLP scores match the earlier screening CSV. At full noise, the mean forest lead falls from 4.56 points over the original MLP to 1.17 points over the screened MLP. The screened model wins against the forest in five of nine pairs. Rebuild its tables with:
+
+```sh
+.venv/bin/python course_project/summarize_screening_forest.py \
+  --runs course_project/results/screening_forest/runs.csv \
+  --output output/screening-forest-summary
+```
+
+Furkan's [independent pol verification](FURKAN_POL_VERIFICATION.md) contains 12 new fits on his M3 Mac. All reference fingerprints match. The clean gain is 1.32 points and the full-noise gain is 7.08 points, compared with 6.77 points in the original pol study. His per-run scores, log, actual environment and comparisons remain in `results/verification`. Verify those rows with a fresh output directory:
+
+```sh
+.venv/bin/python course_project/verify_h3_subset.py --dataset pol \
+  --runs course_project/results/verification/furkan-pol.csv \
+  --reference course_project/results/screening/runs.csv \
+  --output output/furkan-pol-check
+```
+
+The original H3 decision uses the original nine dataset-split pairs. Each local comparison uses one machine and environment for both models. Furkan's run checks pol independently and documents hardware, OS and Python-build differences. The [two correlated-noise pilots](MAGIC_CORRELATED_PILOT.md) retain the same selector and illustrate variation across datasets and noise setups. Independent house_16H verification remains pending.
+
+The loader and helper now fetch the original ARFF bytes from OpenML's public dataset storage paths and enforce the existing checksums. This repairs the retired `api.openml.org/data/download` endpoint. It preserves data, seeds, model settings and scoring.
+
+The [final report](deliverables/Final_Project_Report.pdf) and [presentation](deliverables/Final_Project_Presentation.pptx) cover the main hypotheses, matched forest comparison, both pilots and the independent verification. The report's [LaTeX source](report/main.tex) includes its IEEE class and figure. Compile it with XeLaTeX or Tectonic using Times New Roman, from `course_project/report`.
 
 ## Team checklist
 

@@ -39,10 +39,11 @@ DATASETS = {
 
 
 def load_dataset(name, data_dir):
-    dataset_id, task_id, file_id, checksum, target = DATASETS[name]
+    dataset_id, task_id, _file_id, checksum, target = DATASETS[name]
     path = data_dir / f'{dataset_id}.arff'
     if not path.exists():
-        url = f'https://api.openml.org/data/download/{file_id}/dataset'
+        url = (f'https://openml.org/datasets/{dataset_id // 10000:04d}/'
+               f'{dataset_id}/dataset_{dataset_id}.arff')
         print(f'Downloading OpenML task {task_id} from {url}', flush=True)
         with urlopen(url, timeout=45) as response:
             content = response.read()

@@ -1,0 +1,599 @@
+/Users/arselikurt/Documents/ChatGPT/machine_learning_final_project/work/tabular-env/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
+  warnings.warn(
+Loaded MagicTelescope: 13376 rows, 10 original features
+Adding uninformative features
+Training MagicTelescope-3-0-rf (10 features)
+Training
+Validation 82.2943% | Test 85.4804% | Fit 1.02s
+Gaussienizing
+Training MagicTelescope-3-0-mlp (10 features)
+Training
+categorical_indicator None
+Numerical features: 10
+Categories None
+Using checkpoint
+Train score checkpoint: 0.87504005126562
+Validation 84.5387% | Test 85.4093% | Fit 1.80s
+Gaussienizing
+Training MagicTelescope-3-0-screened_mlp (10 features)
+Training
+categorical_indicator None
+Numerical features: 10
+Categories None
+Using checkpoint
+Train score checkpoint: 0.87504005126562
+Validation 84.5387% | Test 85.4093% | Fit 1.78s
+Adding uninformative features
+Training MagicTelescope-3-50-rf (15 features)
+Training
+Validation 82.6268% | Test 85.0534% | Fit 1.07s
+Gaussienizing
+Training MagicTelescope-3-50-mlp (15 features)
+Training
+categorical_indicator None
+Numerical features: 15
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8576311011427961
+Validation 80.9643% | Test 84.0569% | Fit 1.52s
+Gaussienizing
+Training MagicTelescope-3-50-screened_mlp (10 features)
+Training
+categorical_indicator None
+Numerical features: 10
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8720495567659938
+Validation 84.4555% | Test 85.1601% | Fit 1.79s
+Adding uninformative features
+Training MagicTelescope-3-100-rf (20 features)
+Training
+Validation 82.6268% | Test 85.0178% | Fit 1.44s
+Gaussienizing
+Training MagicTelescope-3-100-mlp (20 features)
+Training
+categorical_indicator None
+Numerical features: 20
+Categories None
+Using checkpoint
+Train score checkpoint: 0.857951511267756
+Validation 80.7149% | Test 83.5587% | Fit 1.46s
+Gaussienizing
+Training MagicTelescope-3-100-screened_mlp (10 features)
+Training
+categorical_indicator None
+Numerical features: 10
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8720495567659938
+Validation 84.4555% | Test 85.1601% | Fit 1.76s
+Adding uninformative features
+Training MagicTelescope-4-0-rf (10 features)
+Training
+Validation 84.0399% | Test 86.0498% | Fit 1.07s
+Gaussienizing
+Training MagicTelescope-4-0-mlp (10 features)
+Training
+categorical_indicator None
+Numerical features: 10
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8770693153903664
+Validation 83.5411% | Test 85.6228% | Fit 1.71s
+Gaussienizing
+Training MagicTelescope-4-0-screened_mlp (10 features)
+Training
+categorical_indicator None
+Numerical features: 10
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8770693153903664
+Validation 83.5411% | Test 85.6228% | Fit 1.68s
+Adding uninformative features
+Training MagicTelescope-4-50-rf (15 features)
+Training
+Validation 83.9568% | Test 85.1601% | Fit 1.07s
+Gaussienizing
+Training MagicTelescope-4-50-mlp (15 features)
+Training
+categorical_indicator None
+Numerical features: 15
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8627576631421553
+Validation 82.9593% | Test 83.8790% | Fit 1.56s
+Gaussienizing
+Training MagicTelescope-4-50-screened_mlp (10 features)
+Training
+categorical_indicator None
+Numerical features: 10
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8721563601409804
+Validation 83.5411% | Test 85.3737% | Fit 1.59s
+Adding uninformative features
+Training MagicTelescope-4-100-rf (20 features)
+Training
+Validation 84.6218% | Test 84.9822% | Fit 1.43s
+Gaussienizing
+Training MagicTelescope-4-100-mlp (20 features)
+Training
+categorical_indicator None
+Numerical features: 20
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8583787247677026
+Validation 81.5461% | Test 82.8470% | Fit 1.47s
+Gaussienizing
+Training MagicTelescope-4-100-screened_mlp (10 features)
+Training
+categorical_indicator None
+Numerical features: 10
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8721563601409804
+Validation 83.5411% | Test 85.3737% | Fit 1.62s
+Adding uninformative features
+Training MagicTelescope-5-0-rf (10 features)
+Training
+Validation 83.1255% | Test 86.2633% | Fit 1.04s
+Gaussienizing
+Training MagicTelescope-5-0-mlp (10 features)
+Training
+categorical_indicator None
+Numerical features: 10
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8756808715155399
+Validation 84.0399% | Test 85.2313% | Fit 1.71s
+Gaussienizing
+Training MagicTelescope-5-0-screened_mlp (10 features)
+Training
+categorical_indicator None
+Numerical features: 10
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8756808715155399
+Validation 84.0399% | Test 85.2313% | Fit 1.75s
+Adding uninformative features
+Training MagicTelescope-5-50-rf (15 features)
+Training
+Validation 82.3774% | Test 86.0498% | Fit 1.07s
+Gaussienizing
+Training MagicTelescope-5-50-mlp (15 features)
+Training
+categorical_indicator None
+Numerical features: 15
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8589127416426359
+Validation 82.0449% | Test 84.3060% | Fit 1.46s
+Gaussienizing
+Training MagicTelescope-5-50-screened_mlp (10 features)
+Training
+categorical_indicator None
+Numerical features: 10
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8760012816404998
+Validation 83.7074% | Test 85.3025% | Fit 1.77s
+Adding uninformative features
+Training MagicTelescope-5-100-rf (20 features)
+Training
+Validation 81.8786% | Test 85.9786% | Fit 1.44s
+Gaussienizing
+Training MagicTelescope-5-100-mlp (20 features)
+Training
+categorical_indicator None
+Numerical features: 20
+Categories None
+Using checkpoint
+Train score checkpoint: 0.87536046139058
+Validation 81.9618% | Test 83.3452% | Fit 1.57s
+Gaussienizing
+Training MagicTelescope-5-100-screened_mlp (10 features)
+Training
+categorical_indicator None
+Numerical features: 10
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8760012816404998
+Validation 83.7074% | Test 85.3025% | Fit 1.76s
+Loaded pol: 10082 rows, 26 original features
+Adding uninformative features
+Training pol-3-0-rf (26 features)
+Training
+Validation 98.3462% | Test 98.4419% | Fit 0.29s
+Gaussienizing
+Training pol-3-0-mlp (26 features)
+Training
+categorical_indicator None
+Numerical features: 26
+Categories None
+Using checkpoint
+Train score checkpoint: 0.9757687402579
+Validation 91.8412% | Test 93.7677% | Fit 2.60s
+Gaussienizing
+Training pol-3-0-screened_mlp (17 features)
+Training
+categorical_indicator None
+Numerical features: 17
+Categories None
+Using checkpoint
+Train score checkpoint: 0.9818619810117614
+Validation 94.0463% | Test 94.6648% | Fit 2.48s
+Adding uninformative features
+Training pol-3-50-rf (39 features)
+Training
+Validation 98.2359% | Test 98.1586% | Fit 0.49s
+Gaussienizing
+Training pol-3-50-mlp (39 features)
+Training
+categorical_indicator None
+Numerical features: 39
+Categories None
+Using checkpoint
+Train score checkpoint: 0.9625903358367578
+Validation 90.7387% | Test 91.9263% | Fit 1.77s
+Gaussienizing
+Training pol-3-50-screened_mlp (17 features)
+Training
+categorical_indicator None
+Numerical features: 17
+Categories None
+Using checkpoint
+Train score checkpoint: 0.9837041235652544
+Validation 94.0463% | Test 94.1926% | Fit 2.56s
+Adding uninformative features
+Training pol-3-100-rf (52 features)
+Training
+Validation 97.6847% | Test 97.6865% | Fit 0.76s
+Gaussienizing
+Training pol-3-100-mlp (52 features)
+Training
+categorical_indicator None
+Numerical features: 52
+Categories None
+Using checkpoint
+Train score checkpoint: 0.9563553918095508
+Validation 87.4311% | Test 88.2908% | Fit 1.66s
+Gaussienizing
+Training pol-3-100-screened_mlp (17 features)
+Training
+categorical_indicator None
+Numerical features: 17
+Categories None
+Using checkpoint
+Train score checkpoint: 0.9837041235652544
+Validation 94.0463% | Test 94.1926% | Fit 2.53s
+Adding uninformative features
+Training pol-4-0-rf (26 features)
+Training
+Validation 98.6770% | Test 97.7809% | Fit 0.30s
+Gaussienizing
+Training pol-4-0-mlp (26 features)
+Training
+categorical_indicator None
+Numerical features: 26
+Categories None
+Using checkpoint
+Train score checkpoint: 0.9642907751169052
+Validation 92.6130% | Test 92.1624% | Fit 1.80s
+Gaussienizing
+Training pol-4-0-screened_mlp (17 features)
+Training
+categorical_indicator None
+Numerical features: 17
+Categories None
+Using checkpoint
+Train score checkpoint: 0.968400170043928
+Validation 94.1566% | Test 93.2011% | Fit 2.06s
+Adding uninformative features
+Training pol-4-50-rf (39 features)
+Training
+Validation 97.7949% | Test 97.3560% | Fit 0.53s
+Gaussienizing
+Training pol-4-50-mlp (39 features)
+Training
+categorical_indicator None
+Numerical features: 39
+Categories None
+Using checkpoint
+Train score checkpoint: 0.9532379197959473
+Validation 90.7387% | Test 88.7158% | Fit 1.75s
+Gaussienizing
+Training pol-4-50-screened_mlp (16 features)
+Training
+categorical_indicator None
+Numerical features: 16
+Categories None
+Using checkpoint
+Train score checkpoint: 0.9651409947569789
+Validation 93.3848% | Test 92.0680% | Fit 1.98s
+Adding uninformative features
+Training pol-4-100-rf (52 features)
+Training
+Validation 97.6847% | Test 96.9311% | Fit 0.80s
+Gaussienizing
+Training pol-4-100-mlp (52 features)
+Training
+categorical_indicator None
+Numerical features: 52
+Categories None
+Using checkpoint
+Train score checkpoint: 0.9328326484341788
+Validation 86.5491% | Test 85.4108% | Fit 1.49s
+Gaussienizing
+Training pol-4-100-screened_mlp (16 features)
+Training
+categorical_indicator None
+Numerical features: 16
+Categories None
+Using checkpoint
+Train score checkpoint: 0.9651409947569789
+Validation 93.3848% | Test 92.0680% | Fit 2.00s
+Adding uninformative features
+Training pol-5-0-rf (26 features)
+Training
+Validation 98.1257% | Test 98.3475% | Fit 0.30s
+Gaussienizing
+Training pol-5-0-mlp (26 features)
+Training
+categorical_indicator None
+Numerical features: 26
+Categories None
+Using checkpoint
+Train score checkpoint: 0.9579141278163525
+Validation 90.9592% | Test 92.0208% | Fit 1.98s
+Gaussienizing
+Training pol-5-0-screened_mlp (17 features)
+Training
+categorical_indicator None
+Numerical features: 17
+Categories None
+Using checkpoint
+Train score checkpoint: 0.9735014878843701
+Validation 94.8181% | Test 94.0510% | Fit 2.10s
+Adding uninformative features
+Training pol-5-50-rf (39 features)
+Training
+Validation 98.1257% | Test 97.6393% | Fit 0.67s
+Gaussienizing
+Training pol-5-50-mlp (39 features)
+Training
+categorical_indicator None
+Numerical features: 39
+Categories None
+Using checkpoint
+Train score checkpoint: 0.9495536346889614
+Validation 91.6207% | Test 90.9348% | Fit 1.69s
+Gaussienizing
+Training pol-5-50-screened_mlp (16 features)
+Training
+categorical_indicator None
+Numerical features: 16
+Categories None
+Using checkpoint
+Train score checkpoint: 0.964715884936942
+Validation 92.7233% | Test 93.4844% | Fit 1.98s
+Adding uninformative features
+Training pol-5-100-rf (52 features)
+Training
+Validation 97.5744% | Test 97.2144% | Fit 1.02s
+Gaussienizing
+Training pol-5-100-mlp (52 features)
+Training
+categorical_indicator None
+Numerical features: 52
+Categories None
+Using checkpoint
+Train score checkpoint: 0.9060507297718577
+Validation 83.9030% | Test 85.7413% | Fit 1.38s
+Gaussienizing
+Training pol-5-100-screened_mlp (16 features)
+Training
+categorical_indicator None
+Numerical features: 16
+Categories None
+Using checkpoint
+Train score checkpoint: 0.964715884936942
+Validation 92.7233% | Test 93.4844% | Fit 1.96s
+Loaded house_16H: 13488 rows, 16 original features
+Adding uninformative features
+Training house_16H-3-0-rf (16 features)
+Training
+Validation 87.6442% | Test 87.6809% | Fit 1.14s
+Gaussienizing
+Training house_16H-3-0-mlp (16 features)
+Training
+categorical_indicator None
+Numerical features: 16
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8923842813261307
+Validation 87.3147% | Test 87.8221% | Fit 1.62s
+Gaussienizing
+Training house_16H-3-0-screened_mlp (16 features)
+Training
+categorical_indicator None
+Numerical features: 16
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8923842813261307
+Validation 87.3147% | Test 87.8221% | Fit 1.62s
+Adding uninformative features
+Training house_16H-3-50-rf (24 features)
+Training
+Validation 87.1499% | Test 87.2220% | Fit 1.24s
+Gaussienizing
+Training house_16H-3-50-mlp (24 features)
+Training
+categorical_indicator None
+Numerical features: 24
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8964092786781062
+Validation 86.6557% | Test 87.0102% | Fit 1.55s
+Gaussienizing
+Training house_16H-3-50-screened_mlp (16 features)
+Training
+categorical_indicator None
+Numerical features: 16
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8927020442749709
+Validation 87.3970% | Test 87.9280% | Fit 1.61s
+Adding uninformative features
+Training house_16H-3-100-rf (32 features)
+Training
+Validation 87.3970% | Test 87.1514% | Fit 1.59s
+Gaussienizing
+Training house_16H-3-100-mlp (32 features)
+Training
+categorical_indicator None
+Numerical features: 32
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8853934964516471
+Validation 85.9143% | Test 87.0808% | Fit 1.52s
+Gaussienizing
+Training house_16H-3-100-screened_mlp (16 features)
+Training
+categorical_indicator None
+Numerical features: 16
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8927020442749709
+Validation 87.3970% | Test 87.9280% | Fit 1.63s
+Adding uninformative features
+Training house_16H-4-0-rf (16 features)
+Training
+Validation 87.2323% | Test 87.4691% | Fit 1.15s
+Gaussienizing
+Training house_16H-4-0-mlp (16 features)
+Training
+categorical_indicator None
+Numerical features: 16
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8970448045757865
+Validation 87.3147% | Test 87.5044% | Fit 1.58s
+Gaussienizing
+Training house_16H-4-0-screened_mlp (16 features)
+Training
+categorical_indicator None
+Numerical features: 16
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8970448045757865
+Validation 87.3147% | Test 87.5044% | Fit 1.63s
+Adding uninformative features
+Training house_16H-4-50-rf (24 features)
+Training
+Validation 87.8913% | Test 87.0102% | Fit 1.23s
+Gaussienizing
+Training house_16H-4-50-mlp (24 features)
+Training
+categorical_indicator None
+Numerical features: 24
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8804152102531512
+Validation 86.7381% | Test 86.4102% | Fit 1.50s
+Gaussienizing
+Training house_16H-4-50-screened_mlp (16 features)
+Training
+categorical_indicator None
+Numerical features: 16
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8978921724393603
+Validation 87.3147% | Test 87.4691% | Fit 1.61s
+Adding uninformative features
+Training house_16H-4-100-rf (32 features)
+Training
+Validation 87.8089% | Test 87.0455% | Fit 1.56s
+Gaussienizing
+Training house_16H-4-100-mlp (32 features)
+Training
+categorical_indicator None
+Numerical features: 32
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8769198178159093
+Validation 85.7496% | Test 86.3396% | Fit 1.45s
+Gaussienizing
+Training house_16H-4-100-screened_mlp (16 features)
+Training
+categorical_indicator None
+Numerical features: 16
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8978921724393603
+Validation 87.3147% | Test 87.4691% | Fit 1.64s
+Adding uninformative features
+Training house_16H-5-0-rf (16 features)
+Training
+Validation 88.7150% | Test 88.4222% | Fit 1.16s
+Gaussienizing
+Training house_16H-5-0-mlp (16 features)
+Training
+categorical_indicator None
+Numerical features: 16
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8929138862408643
+Validation 87.3970% | Test 87.9986% | Fit 1.66s
+Gaussienizing
+Training house_16H-5-0-screened_mlp (16 features)
+Training
+categorical_indicator None
+Numerical features: 16
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8929138862408643
+Validation 87.3970% | Test 87.9986% | Fit 1.70s
+Adding uninformative features
+Training house_16H-5-50-rf (24 features)
+Training
+Validation 87.8913% | Test 88.2104% | Fit 1.23s
+Gaussienizing
+Training house_16H-5-50-mlp (24 features)
+Training
+categorical_indicator None
+Numerical features: 24
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8859231013663806
+Validation 87.4794% | Test 87.5397% | Fit 1.53s
+Gaussienizing
+Training house_16H-5-50-screened_mlp (16 features)
+Training
+categorical_indicator None
+Numerical features: 16
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8929138862408643
+Validation 87.4794% | Test 87.8221% | Fit 1.72s
+Adding uninformative features
+Training house_16H-5-100-rf (32 features)
+Training
+Validation 87.8089% | Test 87.7868% | Fit 1.58s
+Gaussienizing
+Training house_16H-5-100-mlp (32 features)
+Training
+categorical_indicator None
+Numerical features: 32
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8974684885075733
+Validation 86.4909% | Test 86.1278% | Fit 1.56s
+Gaussienizing
+Training house_16H-5-100-screened_mlp (17 features)
+Training
+categorical_indicator None
+Numerical features: 17
+Categories None
+Using checkpoint
+Train score checkpoint: 0.8901599406842495
+Validation 88.0560% | Test 88.2457% | Fit 1.57s

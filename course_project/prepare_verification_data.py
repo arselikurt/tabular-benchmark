@@ -7,8 +7,10 @@ from urllib.request import urlopen
 
 
 DATASETS = {
+    "MagicTelescope": (44125, "5c42cddeaee233a285dc8cb6334db6a0"),
     "pol": (44122, "f4c79b9d56e5eaea043a35cab068d2f5"),
     "house_16H": (44123, "f93bc9053ba80a086ff842a903a7d14f"),
+    "bank-marketing": (44126, "80d50f9918a49aba6f7ab4dceb817857"),
 }
 
 

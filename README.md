@@ -91,13 +91,17 @@ We recommend using [Skorch](https://skorch.readthedocs.io/en/stable/net.html) us
 
 Arseli Kurt and Furkan Helvaci are reproducing selected results from the [NeurIPS paper](https://proceedings.neurips.cc/paper_files/paper/2022/file/0378c7692da36807bdec87ab043cdadc-Paper-Datasets_and_Benchmarks.pdf) and testing trainable input gates and permutation-based feature screening as ways to make the original MLP more robust to irrelevant columns. The project uses [LeoGrin/tabular-benchmark](https://github.com/LeoGrin/tabular-benchmark) at revision `9d54cf5` as its base.
 
-| Teammate | GitHub account | Workstream to own and verify |
+| Teammate | GitHub account | Completed contribution |
 | --- | --- | --- |
-| Arseli Kurt | [@arselikurt](https://github.com/arselikurt) | Reproduce the clean baselines, review the published comparison, and document the run setup. |
+| Arseli Kurt | [@arselikurt](https://github.com/arselikurt) | Implemented and analyzed the local reproduction, learned gates, input screening, correlated-noise pilots and matched Random Forest comparison. Independently checked the [clean MagicTelescope baselines](course_project/ARSELI_BASELINE_CHECK.md), reviewed Furkan's verification, and integrated the report and presentation. |
 | Furkan Helvaci | [@furkanhelvaci](https://github.com/furkanhelvaci) | Completed [independent H3 verification on pol](course_project/FURKAN_POL_VERIFICATION.md) with 12 paired fits, reference/hash checks and documented findings. Independent house_16H verification remains pending. |
 
-The table tracks team workstreams and links completed verification. Update the descriptions as each teammate authors and pushes their own changes.
+The Git history preserves each teammate's verification commit. Furkan submitted his independent pol check through [PR #2](https://github.com/arselikurt/tabular-benchmark/pull/2), which Arseli reviewed and merged.
 
 The course additions include a local CPU runner with dataset checksum validation and per-run CSV output, an input-gated version of the original MLP, and paired results for 81 fits. All six reproduced baseline means were within 0.34 percentage points of the published defaults. Random Forest lost 0.82 points at 100% added features, compared with 2.77 for the original MLP and 3.11 for the gated MLP. These results support the noise sensitivity hypothesis on this subset. The gate did not improve average robustness. In a separate 54-fit follow-up, input screening improved mean test accuracy by 3.39 points at full noise and 0.44 points on clean inputs. All nine full-noise pairs improved.
 
 See the [course workflow](course_project/README.md), [per-run results](course_project/results/runs.csv), [published comparison](course_project/results/reproduction.csv), and [paired noise differences](course_project/results/paired_drops.csv), and [paired screening results](course_project/results/screening/paired_accuracy.csv).
+
+The [matched forest comparison](course_project/results/screening_forest/paired_accuracy.csv) uses seeds 3–5 and the same rows and independent noise for all three models. At full noise, screening reduces the mean forest lead from 4.56 to 1.17 percentage points, closing 74% of the gap. The [MagicTelescope](course_project/MAGIC_CORRELATED_PILOT.md) and [Bank Marketing](course_project/CORRELATED_NOISE_PILOT.md) correlated-noise pilots gain 1.57 and 0.41 points. Furkan's independent pol rerun gains 7.08 points, compared with the original pol gain of 6.77, with matching test fingerprints and different individual accuracies.
+
+The final [four-page IEEE report](course_project/deliverables/Final_Project_Report.pdf) and [editable presentation](course_project/deliverables/Final_Project_Presentation.pptx) use these results. The [LaTeX report source](course_project/report/main.tex) is included. The final data loader uses checksum-verified OpenML storage URLs, and the data helper supports all four project datasets.

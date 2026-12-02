@@ -1,0 +1,60 @@
+{
+  "fit_count": 81,
+  "repeated_mlp_fits": 54,
+  "additional_forest_fits": 27,
+  "full_noise_gap_closed_pct": 74.25191137311855,
+  "full_noise_screened_wins_vs_mlp": 9,
+  "full_noise_screened_wins_vs_forest": 5,
+  "by_noise": {
+    "0": {
+      "original_mlp_accuracy": 0.8861548214874257,
+      "screened_mlp_accuracy": 0.8905614944493395,
+      "random_forest_accuracy": 0.9065956985057778,
+      "screening_gain_pp": 0.4406672961913747,
+      "original_gap_to_forest_pp": 2.044087701835203,
+      "screened_gap_to_forest_pp": 1.6034204056438284
+    },
+    "50": {
+      "original_mlp_accuracy": 0.8719767391474265,
+      "screened_mlp_accuracy": 0.8875561596493239,
+      "random_forest_accuracy": 0.902066560330741,
+      "screening_gain_pp": 1.5579420501897472,
+      "original_gap_to_forest_pp": 3.008982118331455,
+      "screened_gap_to_forest_pp": 1.4510400681417082
+    },
+    "100": {
+      "original_mlp_accuracy": 0.8541577138349586,
+      "screened_mlp_accuracy": 0.8880268032544539,
+      "random_forest_accuracy": 0.8997714748724381,
+      "screening_gain_pp": 3.38690894194952,
+      "original_gap_to_forest_pp": 4.5613761037479295,
+      "screened_gap_to_forest_pp": 1.1744671617984093
+    }
+  },
+  "by_dataset_full_noise": {
+    "MagicTelescope": {
+      "original_mlp_accuracy": 0.8325029655990509,
+      "screened_mlp_accuracy": 0.8527876631079478,
+      "random_forest_accuracy": 0.8532621589561091,
+      "screening_gain_pp": 2.028469750889679,
+      "original_gap_to_forest_pp": 2.0759193357058114,
+      "screened_gap_to_forest_pp": 0.047449584816131964
+    },
+    "house_16H": {
+      "original_mlp_accuracy": 0.8651606071302506,
+      "screened_mlp_accuracy": 0.878809271679021,
+      "random_forest_accuracy": 0.8732792093187434,
+      "screening_gain_pp": 1.3648664548770413,
+      "original_gap_to_forest_pp": 0.8118602188492733,
+      "screened_gap_to_forest_pp": -0.553006236027768
+    },
+    "pol": {
+      "original_mlp_accuracy": 0.8648095687755744,
+      "screened_mlp_accuracy": 0.9324834749763928,
+      "random_forest_accuracy": 0.9727730563424615,
+      "screening_gain_pp": 6.767390620081841,
+      "original_gap_to_forest_pp": 10.796348756688706,
+      "screened_gap_to_forest_pp": 4.028958136606864
+    }
+  }
+}
