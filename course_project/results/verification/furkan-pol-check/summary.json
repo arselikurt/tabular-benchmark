@@ -1,0 +1,82 @@
+{
+  "dataset": "pol",
+  "run_file": "course_project/results/verification/furkan-pol.csv",
+  "reference_file": "course_project/results/screening/runs.csv",
+  "fit_count": 12,
+  "all_reference_hashes_match": true,
+  "accuracy_rows_equal_within_1e_minus_10_pp": 0,
+  "max_absolute_accuracy_difference_pp": 1.652502360717667,
+  "retention_rows_matching_reference": 12,
+  "by_noise": {
+    "0": {
+      "mlp_pct": 92.83915643689015,
+      "screened_mlp_pct": 94.16115832546427,
+      "gain_pp": 1.3220018885741276
+    },
+    "100": {
+      "mlp_pct": 86.16619452313503,
+      "screened_mlp_pct": 93.24834749763927,
+      "gain_pp": 7.082152974504249
+    }
+  },
+  "full_noise_improved_pairs": 3,
+  "full_noise_removed_injected_columns": 78,
+  "full_noise_injected_columns": 78,
+  "scope": "Independent dataset check. The declared H3 decision uses all three datasets.",
+  "paired_results": [
+    {
+      "seed": 3,
+      "noise_pct": 0,
+      "test_hash": "cba4dafecd50bfa9",
+      "mlp_pct": 93.10670443814921,
+      "screened_mlp_pct": 93.86213408876299,
+      "gain_pp": 0.7554296506137814,
+      "retained_noise_features": 0
+    },
+    {
+      "seed": 3,
+      "noise_pct": 100,
+      "test_hash": "cba4dafecd50bfa9",
+      "mlp_pct": 87.77148253068933,
+      "screened_mlp_pct": 94.05099150141642,
+      "gain_pp": 6.279508970727099,
+      "retained_noise_features": 0
+    },
+    {
+      "seed": 4,
+      "noise_pct": 0,
+      "test_hash": "4643c565cc6db699",
+      "mlp_pct": 92.39848914069877,
+      "screened_mlp_pct": 93.7204910292729,
+      "gain_pp": 1.3220018885741314,
+      "retained_noise_features": 0
+    },
+    {
+      "seed": 4,
+      "noise_pct": 100,
+      "test_hash": "4643c565cc6db699",
+      "mlp_pct": 83.75826251180358,
+      "screened_mlp_pct": 93.01227573182247,
+      "gain_pp": 9.254013220018887,
+      "retained_noise_features": 0
+    },
+    {
+      "seed": 5,
+      "noise_pct": 0,
+      "test_hash": "3eef883af4bc0996",
+      "mlp_pct": 93.01227573182247,
+      "screened_mlp_pct": 94.90084985835693,
+      "gain_pp": 1.8885741265344702,
+      "retained_noise_features": 0
+    },
+    {
+      "seed": 5,
+      "noise_pct": 100,
+      "test_hash": "3eef883af4bc0996",
+      "mlp_pct": 86.96883852691218,
+      "screened_mlp_pct": 92.68177525967894,
+      "gain_pp": 5.71293673276676,
+      "retained_noise_features": 0
+    }
+  ]
+}
