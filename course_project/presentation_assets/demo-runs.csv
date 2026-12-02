@@ -1,0 +1,3 @@
+dataset,task_id,model,seed,noise_kind,noise_pct,noise_features,train_rows,validation_rows,test_rows,test_hash,epochs,train_accuracy,validation_accuracy,test_accuracy,fit_seconds,mean_original_gate,mean_noise_gate,retained_original_features,retained_noise_features,screen_seconds
+MagicTelescope,361065,mlp,0,independent,100,10,9363,1203,2810,ad49acdb5cb4fdef,3,0.8280465662714942,0.8104738154613467,0.803914590747331,0.13800675000000018,,,10,10,0.0
+MagicTelescope,361065,screened_mlp,0,independent,100,10,9363,1203,2810,ad49acdb5cb4fdef,3,0.8446010893944249,0.8470490440565254,0.8238434163701067,0.11714825000000006,,,10,0,0.028471875000000146

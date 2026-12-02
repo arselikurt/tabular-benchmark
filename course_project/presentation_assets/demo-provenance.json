@@ -1,0 +1,34 @@
+{
+  "image_type": "Code and output images rendered directly from project files. Editor app capture was unavailable.",
+  "source_commit": "98bc51fcca7fc7b13865f7c29051d9ad1b307e67",
+  "code_file": "course_project/run.py",
+  "code_lines": [
+    110,
+    114
+  ],
+  "code_sha256": "35861ca6ddad91e171b94191b18f52435e8e914621c3c770b17c9d698cdff48f",
+  "code_excerpt": "if model == 'screened_mlp':\n    start_screen = perf_counter()\n    mask = select_inputs(data[0], data[3], seed)\n    data = tuple(features[:, mask] for features in data[:3]) + data[3:]\n    screen_seconds = perf_counter() - start_screen\n",
+  "output_excerpt": [
+    "Loaded MagicTelescope: 13376 rows, 10 original features",
+    "Training MagicTelescope-0-100-mlp (20 features)",
+    "Using checkpoint",
+    "Validation 81.0474% | Test 80.3915% | Fit 0.14s",
+    "Training MagicTelescope-0-100-screened_mlp (10 features)",
+    "Using checkpoint",
+    "Validation 84.7049% | Test 82.3843% | Fit 0.12s"
+  ],
+  "original_log_sha256": "5b61abd9acb22844f0b6b31ad142ac812f91041d832cf0fa3e087e23aa867872",
+  "demo": {
+    "dataset": "MagicTelescope",
+    "models": [
+      "mlp",
+      "screened_mlp"
+    ],
+    "seed": 0,
+    "noise_pct": 100,
+    "epochs_cap": 3
+  },
+  "original_log_file": "course_project/presentation_assets/demo-run.log",
+  "demo_csv_file": "course_project/presentation_assets/demo-runs.csv",
+  "demo_csv_sha256": "e74c1711935b89de12a1b1bd6a81cab8c10917ac2e562ba84de1380f8a73114e"
+}
