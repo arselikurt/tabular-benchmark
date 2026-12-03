@@ -12,12 +12,12 @@
     "Loaded MagicTelescope: 13376 rows, 10 original features",
     "Training MagicTelescope-0-100-mlp (20 features)",
     "Using checkpoint",
-    "Validation 81.0474% | Test 80.3915% | Fit 0.14s",
+    "Validation 81.0474% | Test 80.3915% | Fit 0.12s",
     "Training MagicTelescope-0-100-screened_mlp (10 features)",
     "Using checkpoint",
-    "Validation 84.7049% | Test 82.3843% | Fit 0.12s"
+    "Validation 84.7049% | Test 82.3843% | Fit 0.10s"
   ],
-  "original_log_sha256": "5b61abd9acb22844f0b6b31ad142ac812f91041d832cf0fa3e087e23aa867872",
+  "original_log_sha256": "df2f7f435cc1ce7bbf0cf352bd6a86c0ddfdd8dbd6a9797c672ca4e24cc140c0",
   "demo": {
     "dataset": "MagicTelescope",
     "models": [
@@ -30,5 +30,7 @@
   },
   "original_log_file": "course_project/presentation_assets/demo-run.log",
   "demo_csv_file": "course_project/presentation_assets/demo-runs.csv",
-  "demo_csv_sha256": "e74c1711935b89de12a1b1bd6a81cab8c10917ac2e562ba84de1380f8a73114e"
+  "demo_csv_sha256": "5004bb800e93cda197d9999a7bccf2a23060c24b7f258980bbc172995c34c910",
+  "execution_command": ".venv/bin/python -u course_project/run.py --datasets MagicTelescope \\\n    --models mlp screened_mlp --seeds 0 --noise 100 --epochs 3 \\\n    --output output/demo-screening-command.csv",
+  "execution_working_directory": "repository root"
 }

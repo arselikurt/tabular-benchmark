@@ -1,4 +1,4 @@
-Matplotlib created a temporary cache directory at /var/folders/ws/8gq799jj6t3c834dv5v6xyd80000gn/T/matplotlib-n4xz_sl0 because the default path (/Users/arselikurt/.matplotlib) is not a writable directory; it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+Matplotlib created a temporary cache directory at /var/folders/ws/8gq799jj6t3c834dv5v6xyd80000gn/T/matplotlib-j7wjdm3x because the default path (/Users/arselikurt/.matplotlib) is not a writable directory; it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
 /Users/arselikurt/Documents/ChatGPT/machine_learning_final_project/work/tabular-env/lib/python3.9/site-packages/urllib3/__init__.py:35: NotOpenSSLWarning: urllib3 v2 only supports OpenSSL 1.1.1+, currently the 'ssl' module is compiled with 'LibreSSL 2.8.3'. See: https://github.com/urllib3/urllib3/issues/3020
   warnings.warn(
 Loaded MagicTelescope: 13376 rows, 10 original features
@@ -11,7 +11,7 @@ Numerical features: 20
 Categories None
 Using checkpoint
 Train score checkpoint: 0.8280465662714942
-Validation 81.0474% | Test 80.3915% | Fit 0.14s
+Validation 81.0474% | Test 80.3915% | Fit 0.12s
 Gaussienizing
 Training MagicTelescope-0-100-screened_mlp (10 features)
 Training
@@ -20,4 +20,4 @@ Numerical features: 10
 Categories None
 Using checkpoint
 Train score checkpoint: 0.8446010893944249
-Validation 84.7049% | Test 82.3843% | Fit 0.12s
+Validation 84.7049% | Test 82.3843% | Fit 0.10s
